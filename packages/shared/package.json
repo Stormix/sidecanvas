@@ -1,0 +1,25 @@
+{
+  "name": "@sidecanvas/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tldraw/tlschema": "catalog:",
+    "@tldraw/utils": "catalog:",
+    "@tldraw/validate": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@sidecanvas/typescript-config": "workspace:*",
+    "@tldraw/sync-core": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

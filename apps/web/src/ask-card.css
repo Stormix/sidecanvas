@@ -1,0 +1,292 @@
+/* Interactive agent cards: ask (question with options) and checklist. They wear the agent card's
+ * tint and outline; controls set in Geist, what the agent says set in the hand. */
+
+.sc-icard__aside {
+  margin-left: auto;
+}
+
+.sc-icard__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.sc-icard__hint {
+  color: color-mix(in srgb, var(--sc-card-ink) 60%, transparent);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:where(.sc-icard) .sc-card__body {
+  overflow: visible;
+}
+
+/* Answered asks and finished checklists settle: their edge turns mint. */
+.sc-icard--resolved .sc-card__outline {
+  stroke: color-mix(in srgb, var(--ok) 80%, var(--sc-card-edge));
+}
+
+.sc-icard__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sc-icard__question > :where(p, ul) {
+  margin: 0;
+}
+
+.sc-icard__question > * + * {
+  margin-top: 8px;
+}
+
+/* Options --------------------------------------------------------------------------------- */
+
+.sc-ask__options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sc-icard .sc-ask__option {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 36px;
+  height: auto;
+  padding: 7px 10px;
+  gap: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--sc-card-edge) 45%, transparent);
+  border-radius: 9px 12px 8px 11px;
+  background: transparent;
+  color: var(--sc-card-ink);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  white-space: normal;
+  pointer-events: all;
+  transition:
+    color 120ms ease-out,
+    background-color 120ms ease-out,
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.sc-icard .sc-ask__option:hover:not(:disabled) {
+  background: var(--sc-card-code);
+  border-color: var(--sc-card-edge);
+}
+
+.sc-icard .sc-ask__option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--agent) 60%, transparent);
+}
+
+.sc-icard .sc-ask__option:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* The human's pick before Submit is in their voice. */
+.sc-icard .sc-ask__option[data-state="selected"] {
+  border-color: var(--human);
+  background: color-mix(in srgb, var(--human) 14%, transparent);
+}
+
+.sc-icard .sc-ask__option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.sc-icard .sc-ask__option[data-state="chosen"] {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+.sc-icard .sc-ask__option[data-state="passed"] {
+  border-style: dashed;
+  color: color-mix(in srgb, var(--sc-card-ink) 50%, transparent);
+}
+
+.sc-ask__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--ok);
+}
+
+.sc-ask__option[data-state="selected"] .sc-ask__mark {
+  color: var(--human);
+}
+
+.sc-ask__option[data-state="open"] .sc-ask__mark::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--sc-card-edge) 60%, transparent);
+}
+
+.sc-ask__label {
+  min-width: 0;
+}
+
+/* Footer: hint or error on the left, Submit on the right; once answered, a mint badge. */
+
+.sc-icard__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.sc-icard .sc-icard__submit {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--human);
+  color: var(--primary-foreground);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: all;
+}
+
+.sc-icard .sc-icard__submit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--human) 90%, transparent);
+}
+
+.sc-icard .sc-icard__submit:disabled {
+  opacity: 0.5;
+}
+
+.sc-icard__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sc-card-ink);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-icard__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--ok);
+  color: var(--ok-foreground);
+  box-shadow: 0 0 0 2px var(--sc-card-bg);
+}
+
+.sc-icard__error {
+  color: color-mix(in srgb, var(--sc-card-ink) 80%, transparent);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+}
+
+/* Checklist ------------------------------------------------------------------------------ */
+
+.sc-checklist__title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.375;
+}
+
+.sc-checklist__items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 22px;
+  transition: opacity 120ms ease-out;
+}
+
+.sc-checklist__item[data-checked="true"] .sc-checklist__text {
+  color: color-mix(in srgb, var(--sc-card-ink) 55%, transparent);
+}
+
+.sc-checklist__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.sc-checklist__toggle:disabled {
+  cursor: default;
+}
+
+.sc-checklist__toggle:hover:not(:disabled) {
+  background: var(--sc-card-code);
+}
+
+.sc-checklist__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--agent) 60%, transparent);
+}
+
+.sc-checklist__box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  /* The tick is in the voice of whoever set it: agent sky, human pink. */
+  color: var(--agent);
+}
+
+.sc-checklist__box[data-by="human"] {
+  color: var(--human);
+}
+
+.sc-checklist__outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sc-card-edge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-checklist__tick {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  --sc-tick-width: 2.4;
+}
+
+.sc-checklist__text {
+  min-width: 0;
+  padding-top: 0;
+}
+
+.sc-icard .sc-ask__option[data-state="selected"]:hover:not(:disabled) {
+  border-color: var(--human);
+  background: color-mix(in srgb, var(--human) 20%, transparent);
+}

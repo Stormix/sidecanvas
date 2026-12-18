@@ -1,0 +1,146 @@
+/* File cards: an agent card showing a repo file. Colors follow the card's own variables. */
+
+.sc-file {
+  --sc-tok-keyword: #7c3aed;
+  --sc-tok-string: #17784a;
+  --sc-tok-number: #b45309;
+  --sc-tok-comment: #6b6b78;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tl-theme__dark .sc-file {
+  --sc-tok-keyword: #b9a6ff;
+  --sc-tok-string: #86d9a8;
+  --sc-tok-number: #fbbf6a;
+  --sc-tok-comment: #8a8a96;
+}
+
+.sc-file__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 22px;
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sc-file__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--sc-card-accent);
+}
+
+.sc-file__path {
+  min-width: 0;
+  overflow: hidden;
+  font-family: "Geist Mono Variable", var(--tl-font-mono);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-file__range {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--sc-card-ink) 60%, transparent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sc-file__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--sc-card-edge) 55%, transparent);
+  border-radius: 9px 12px 8px 11px;
+  color: var(--sc-card-accent);
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.sc-file__open:hover {
+  background: var(--sc-card-code);
+}
+
+.sc-file__open svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sc-file__note {
+  margin: 0;
+}
+
+.sc-file__code {
+  margin: 0;
+  padding: 8px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--sc-card-code);
+  font-family: "Geist Mono Variable", var(--tl-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  tab-size: 2;
+}
+
+/* Undo the card's inline `code` chip for the snippet block. */
+.sc-file .sc-file__code code {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.sc-file__line {
+  display: flex;
+}
+
+.sc-file__num {
+  flex-shrink: 0;
+  width: calc(var(--sc-file-gutter, 2ch) + 20px);
+  padding-right: 12px;
+  color: var(--sc-tok-comment);
+  text-align: right;
+  user-select: none;
+}
+
+.sc-file__text {
+  min-width: 0;
+  padding-right: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sc-file__more {
+  color: var(--sc-tok-comment);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+}
+
+.sc-tok--keyword {
+  color: var(--sc-tok-keyword);
+}
+
+.sc-tok--string {
+  color: var(--sc-tok-string);
+}
+
+.sc-tok--number {
+  color: var(--sc-tok-number);
+}
+
+.sc-tok--comment {
+  color: var(--sc-tok-comment);
+  font-style: italic;
+}

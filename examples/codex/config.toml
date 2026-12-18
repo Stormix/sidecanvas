@@ -1,0 +1,8 @@
+# ~/.codex/config.toml, or .codex/config.toml in a trusted project.
+[mcp_servers.sidecanvas]
+command = "npx"
+args = ["-y", "sidecanvas@0.1.0", "mcp"] # x-release-please-version
+# A cold npx download can take longer than the 10 s default.
+startup_timeout_sec = 60
+# wait_for_marks blocks until the human presses Send. The 60 s default would cut it short.
+tool_timeout_sec = 900

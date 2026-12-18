@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "sidecanvas",
+      "bump-minor-pre-major": true,
+      "include-component-in-tag": false,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "apps/cli/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugin/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugin/.mcp.json",
+          "jsonpath": "$.mcpServers.sidecanvas.args[1]"
+        },
+        {
+          "type": "json",
+          "path": "plugin/.claude-plugin/plugin.json",
+          "jsonpath": "$.experimental.monitors[0].command"
+        },
+        {
+          "type": "json",
+          "path": "examples/claude-code/.mcp.json",
+          "jsonpath": "$.mcpServers.sidecanvas.args[1]"
+        },
+        {
+          "type": "json",
+          "path": "examples/cursor/mcp.json",
+          "jsonpath": "$.mcpServers.sidecanvas.args[1]"
+        },
+        {
+          "type": "generic",
+          "path": "examples/codex/config.toml"
+        },
+        {
+          "type": "generic",
+          "path": "examples/skills/sidecanvas/SKILL.md"
+        },
+        {
+          "type": "generic",
+          "path": "plugin/skills/sidecanvas/SKILL.md"
+        },
+        {
+          "type": "generic",
+          "path": "README.md"
+        },
+        {
+          "type": "generic",
+          "path": "docs/agents.md"
+        },
+        {
+          "type": "generic",
+          "path": "CONTRIBUTING.md"
+        }
+      ]
+    }
+  }
+}

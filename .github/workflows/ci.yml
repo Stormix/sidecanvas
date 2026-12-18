@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint and format check
+        run: pnpm run check
+
+      - run: pnpm run typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - run: pnpm run build
+
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm run test:e2e
+
+      - name: Hosted board and remote CLI tests with local Cloudflare bindings
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
+        run: |
+          node --input-type=module <<'JS'
+          import { randomBytes } from "node:crypto";
+          import { writeFileSync } from "node:fs";
+          const secret = randomBytes(32).toString("hex");
+          writeFileSync("apps/hosted/.dev.vars", `DEV_AUTH=1\nCREATOR_IDS=dev-owner\nSESSION_SECRET=${secret}\n`, { flag: "wx", mode: 0o600 });
+          JS
+          pnpm run test:hosted
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.os }}-node${{ matrix.node }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore

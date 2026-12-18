@@ -1,0 +1,30 @@
+{
+  "name": "@sidecanvas/hosted",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:web": "pnpm --filter @sidecanvas/web build",
+    "dev": "pnpm run build:web && wrangler dev --local --port 8787 --infer-origin-from-routes=false",
+    "deploy": "pnpm run build:web && wrangler deploy",
+    "typecheck": "pnpm run types && tsc -p tsconfig.json --noEmit",
+    "types": "wrangler types --include-runtime=false",
+    "check-types": "pnpm run typecheck"
+  },
+  "dependencies": {
+    "@sidecanvas/server": "workspace:*",
+    "@sidecanvas/shared": "workspace:*",
+    "@tldraw/sync-core": "catalog:",
+    "@tldraw/tlschema": "catalog:",
+    "jose": "6.3.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261208.1",
+    "@sidecanvas/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "4.173.1"
+  }
+}

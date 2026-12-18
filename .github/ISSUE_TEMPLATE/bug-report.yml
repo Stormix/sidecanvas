@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a crash, regression or other broken behavior.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report one problem per issue. For security concerns, follow the [private reporting guide](https://github.com/Stormix/sidecanvas/blob/main/SECURITY.md).
+        Remove tokens, cookies, share links and private board content. Never attach `.sidecanvas/server.json`.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I observed this problem myself.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - Installation or startup
+        - Drawing and editing
+        - Sending marks or receiving replies
+        - CLI or agent integration
+        - Saving, syncing or exporting boards
+        - Hosted sign-in or sharing
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: sidecanvas version
+      description: Give the output of `sidecanvas --version` or the commit you built, if available.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include local or hosted mode, OS, browser, Node version, agent and version, and how you installed or configured sidecanvas.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with a blank board if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error text after removing secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs and screenshots
+      description: Include relevant output from `sidecanvas status`, the MCP log or the browser console. Use sample board content.

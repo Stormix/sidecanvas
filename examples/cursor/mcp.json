@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sidecanvas": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "sidecanvas@0.1.0",
+        "mcp"
+      ],
+      "env": {
+        "SIDECANVAS_ROOT": "${workspaceFolder}"
+      }
+    }
+  }
+}

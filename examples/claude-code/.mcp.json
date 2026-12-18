@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sidecanvas": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sidecanvas@0.1.0",
+        "mcp"
+      ]
+    }
+  }
+}

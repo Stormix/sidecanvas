@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sidecanvas",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sidecanvas.stormix.dev", "custom_domain": true }],
+  "vars": { "APP_ORIGIN": "https://sidecanvas.stormix.dev" },
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "WEB",
+    "run_worker_first": true,
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "BOARDS", "class_name": "BoardRoom" },
+      { "name": "DIRECTORIES", "class_name": "BoardDirectory" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["BoardRoom", "BoardDirectory"] },
+  ],
+  "r2_buckets": [
+    { "binding": "ASSETS_BUCKET", "bucket_name": "sidecanvas-images" },
+  ],
+}

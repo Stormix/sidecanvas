@@ -1,0 +1,29 @@
+{
+  "name": "sidecanvas",
+  "displayName": "sidecanvas",
+  "version": "0.1.0",
+  "description": "A shared board for you and Claude: leave marks, press Send, and Claude replies and resolves them on the board.",
+  "author": {
+    "name": "Stormix"
+  },
+  "homepage": "https://github.com/Stormix/sidecanvas",
+  "repository": "https://github.com/Stormix/sidecanvas",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "canvas",
+    "whiteboard",
+    "mcp",
+    "review",
+    "collaboration"
+  ],
+  "experimental": {
+    "monitors": [
+      {
+        "name": "sidecanvas",
+        "command": "npx -y sidecanvas@0.1.0 watch",
+        "description": "New sidecanvas marks after each Send",
+        "when": "on-skill-invoke:sidecanvas"
+      }
+    ]
+  }
+}

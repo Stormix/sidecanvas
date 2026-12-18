@@ -1,0 +1,86 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release PR and tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check for the first manual release
+        id: first
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --tags origin refs/tags/v0.1.0 > /dev/null; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+            echo "Waiting for the manual v0.1.0 release."
+          fi
+
+      - uses: googleapis/release-please-action@v5
+        id: release
+        if: steps.first.outputs.tagged == 'true'
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    name: Publish to npm
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm run pack:cli
+
+      - name: Verify the packed CLI matches the release tag
+        env:
+          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          tar -xOf ./dist/npm/sidecanvas.tgz package/package.json | node -e '
+            const pkg = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            if (pkg.name !== "sidecanvas" || pkg.private || "v" + pkg.version !== process.env.RELEASE_TAG) {
+              throw new Error("The tarball does not match the sidecanvas release");
+            }
+          '
+
+      - name: Publish with npm trusted publishing
+        run: npm publish ./dist/npm/sidecanvas.tgz --access public --provenance

@@ -1,0 +1,5 @@
+{
+  "extends": "@sidecanvas/typescript-config/base.json",
+  "compilerOptions": {},
+  "include": ["src"]
+}

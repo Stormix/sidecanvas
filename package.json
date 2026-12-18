@@ -1,0 +1,51 @@
+{
+  "name": "sidecanvas-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @sidecanvas/web dev",
+    "dev:server": "pnpm --filter sidecanvas dev",
+    "dev:hosted": "pnpm --filter @sidecanvas/hosted dev",
+    "build": "turbo run build && node scripts/assemble.mjs",
+    "build:web": "pnpm --filter @sidecanvas/web build",
+    "build:node": "pnpm --filter sidecanvas build",
+    "pack:cli": "pnpm run build && node scripts/assemble.mjs --package && pnpm --dir dist/npm pack --out sidecanvas.tgz",
+    "check-types": "turbo run check-types && tsc -p tsconfig.json",
+    "typecheck": "pnpm run check-types",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "check": "pnpm run lint && pnpm run format:check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:hosted": "playwright test --config playwright.hosted.config.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "catalog:",
+    "@playwright/test": "1.65.0",
+    "@sidecanvas/oxlint-plugins": "workspace:*",
+    "@sidecanvas/shared": "workspace:*",
+    "@sidecanvas/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/ws": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "turbo": "2.10.9",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "ws": "catalog:",
+    "zod": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

@@ -1,0 +1,29 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+catalog:
+  "@modelcontextprotocol/sdk": "1.32.2"
+  "@oxlint/plugins": "1.78.0"
+  "@tldraw/assets": "5.7.0"
+  "@tldraw/store": "5.7.0"
+  "@tldraw/sync": "5.7.0"
+  "@tldraw/sync-core": "5.7.0"
+  "@tldraw/tlschema": "5.7.0"
+  "@tldraw/utils": "5.7.0"
+  "@tldraw/validate": "5.7.0"
+  "@types/node": "26.6.12"
+  "@types/ws": "8.18.2"
+  "oxfmt": "0.63.0"
+  "oxlint": "1.78.0"
+  "tldraw": "5.7.0"
+  "typescript": "7.0.2"
+  "vitest": "5.1.2"
+  "ws": "8.23.2"
+  "zod": "4.6.7"
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

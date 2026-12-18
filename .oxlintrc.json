@@ -1,0 +1,122 @@
+{
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "import"],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "categories": {
+    "correctness": "warn",
+    "perf": "warn",
+    "suspicious": "warn",
+    "style": "off",
+    "nursery": "off",
+    "pedantic": "off",
+    "restriction": "off"
+  },
+  "rules": {
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "caughtErrors": "none",
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_"
+      }
+    ],
+    "react-hooks/exhaustive-deps": "off",
+    "eslint/no-await-in-loop": "off",
+    "typescript/no-extraneous-class": "off",
+    "react/react-in-jsx-scope": "off",
+    "eslint/no-shadow": "off",
+    "unicorn/no-array-for-each": "off",
+    "unicorn/no-static-only-class": "off",
+    "import/no-namespace": "off",
+    "oxc/no-barrel-file": "off",
+    "eslint/require-await": "off",
+    "unicorn/no-document-cookie": "off",
+    "typescript/consistent-type-definitions": "off",
+    "eslint/max-params": "off",
+    "eslint/curly": "off",
+    "typescript/no-non-null-assertion": "error",
+    "eslint/no-nested-ternary": "off",
+    "unicorn/no-nested-ternary": "off",
+    "eslint/no-magic-numbers": "off",
+    "typescript/parameter-properties": "off",
+    "unicorn/no-array-sort": "off",
+    "typescript/no-explicit-any": "error",
+    "anti-slop/no-chained-type-assertions": "error",
+    "anti-slop/no-reflect-apply": "error",
+    "anti-slop/no-reflect-get": "error",
+    "anti-slop/no-unknown-type-aliases": "error",
+    "anti-slop/no-widen-then-assert": "error",
+    "anti-slop/no-known-value-widening": "warn",
+    "anti-slop/no-conditional-empty-object-spread": "warn"
+  },
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.sidecanvas/**",
+    "**/.wrangler/**",
+    "**/worker-configuration.d.ts",
+    ".impeccable/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
+    "blob-report/**",
+    "licenses/**",
+    "pnpm-lock.yaml",
+    "**/.turbo/**"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "rules": {
+        "unicorn/filename-case": [
+          "error",
+          {
+            "case": "kebabCase"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/shared/src/**/*.ts"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              "tldraw",
+              "@tldraw/editor",
+              "@tldraw/sync",
+              "@tldraw/sync-core",
+              "react",
+              "zod/v3"
+            ],
+            "patterns": ["node:*"]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/shared/src/tests/**/*.spec.ts"],
+      "rules": {
+        "eslint/no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/**/*.tsx", "apps/web/src/**/*.ts"],
+      "rules": {
+        "import/no-unassigned-import": [
+          "warn",
+          {
+            "allow": ["**/*.css"]
+          }
+        ]
+      }
+    }
+  ],
+  "jsPlugins": ["@sidecanvas/oxlint-plugins/anti-slop"]
+}

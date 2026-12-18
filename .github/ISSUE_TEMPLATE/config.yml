@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Stormix/sidecanvas/blob/main/SECURITY.md
+    about: Read how to report a security issue privately.
+  - name: Agent setup help
+    url: https://github.com/Stormix/sidecanvas/blob/main/docs/agents.md
+    about: Check the setup and troubleshooting steps for your coding agent.

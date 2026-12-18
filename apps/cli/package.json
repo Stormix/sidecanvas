@@ -1,0 +1,64 @@
+{
+  "name": "sidecanvas",
+  "version": "0.1.0",
+  "description": "A shared tldraw canvas where you and your coding agent leave marks, reply, and resolve them back and forth.",
+  "keywords": [
+    "agent",
+    "canvas",
+    "claude-code",
+    "codex",
+    "mcp",
+    "whiteboard"
+  ],
+  "homepage": "https://github.com/Stormix/sidecanvas#readme",
+  "bugs": {
+    "url": "https://github.com/Stormix/sidecanvas/issues"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Stormix",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stormix/sidecanvas.git"
+  },
+  "bin": {
+    "sidecanvas": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "plugin",
+    "licenses",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=24"
+  },
+  "private": true,
+  "devDependencies": {
+    "@sidecanvas/typescript-config": "workspace:*",
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/ws": "catalog:",
+    "@sidecanvas/server": "workspace:*",
+    "@sidecanvas/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "catalog:",
+    "ws": "catalog:",
+    "zod": "catalog:",
+    "tsup": "9.0.0",
+    "tsx": "4.23.16"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "build": "tsup",
+    "dev": "tsx watch src/index.ts serve"
+  }
+}

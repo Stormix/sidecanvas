@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Sidecanvas Hand";
+  src: url("@tldraw/assets/fonts/Shantell_Sans-Informal_Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.sc-home {
+  background-size: 22px 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sc-home a {
+  text-decoration: none;
+}
+
+.sc-home a[data-variant="ghost"] {
+  color: inherit;
+}
+
+.sc-home-title {
+  font-family: "Sidecanvas Hand", var(--font-hand);
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 22px;
+}

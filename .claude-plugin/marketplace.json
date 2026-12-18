@@ -1,0 +1,14 @@
+{
+  "name": "sidecanvas",
+  "owner": { "name": "Stormix", "url": "https://github.com/Stormix" },
+  "description": "The sidecanvas plugin: a shared board where you and Claude leave marks, reply and resolve them.",
+  "plugins": [
+    {
+      "name": "sidecanvas",
+      "source": "./plugin",
+      "description": "Shared board for you and Claude: MCP tools, a monitor that wakes Claude on every Send, and the board etiquette skill.",
+      "category": "productivity",
+      "tags": ["canvas", "whiteboard", "mcp"]
+    }
+  ]
+}

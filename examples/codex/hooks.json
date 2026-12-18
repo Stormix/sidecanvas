@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codex/hooks/sidecanvas-stop-hook.mjs",
+            "timeout": 600,
+            "statusMessage": "Waiting for the next Send on the sidecanvas board"
+          }
+        ]
+      }
+    ]
+  }
+}

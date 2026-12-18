@@ -1,0 +1,913 @@
+/*
+ * Tailwind without its preflight: tldraw.css is unlayered, so it beats every layer here and keeps
+ * its own look. Our chrome opts into a reset by carrying the `sc-ui` class.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@source "./";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f6f7;
+  --foreground: #1d1d22;
+  --island: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d22;
+  --primary: #ff8fab;
+  --primary-foreground: #2a0f18;
+  --muted: #efeff2;
+  --muted-foreground: #5f5f6b;
+  --accent: #ececf0;
+  --accent-foreground: #1d1d22;
+  --border: #d6d6dd;
+  --input: #c9c9d1;
+  --ring: #0284c7;
+  --human: #ff8fab;
+  --human-ink: #b4235a;
+  --agent: #38bdf8;
+  --agent-ink: #0369a1;
+  --agent-foreground: #04202f;
+  --agent-soft: #eef8fe;
+  --bubble-step: #0c2533;
+  --thinking: #4b5d69;
+  --ok: #17784a;
+  --ok-foreground: #ffffff;
+  --warn: #b45309;
+  --grid-dot: #d9d9e0;
+  --island-edge: #b4b4bf;
+  --island-shadow:
+    0 6px 20px rgb(24 24 32 / 0.1), 0 1px 3px rgb(24 24 32 / 0.08);
+}
+
+.dark {
+  --background: #121214;
+  --foreground: #e6e6ea;
+  --island: #1c1c21;
+  --popover: #1c1c21;
+  --popover-foreground: #e6e6ea;
+  --muted: #26262c;
+  --muted-foreground: #9a9aa6;
+  --accent: #2a2a31;
+  --accent-foreground: #e6e6ea;
+  --border: #34343c;
+  --input: #3a3a43;
+  --ring: #7dd3fc;
+  --human-ink: #ff8fab;
+  --agent: #7dd3fc;
+  --agent-ink: #7dd3fc;
+  --agent-foreground: #0b1e2a;
+  --agent-soft: #15212a;
+  --bubble-step: #e6f5ff;
+  --thinking: #9fb3c0;
+  --ok: #86d9a8;
+  --ok-foreground: #0b2416;
+  --warn: #fbbf6a;
+  --grid-dot: #26262c;
+  --island-edge: #585864;
+  --island-shadow: 0 6px 24px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-island: var(--island);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-human: var(--human);
+  --color-human-ink: var(--human-ink);
+  --color-agent: var(--agent);
+  --color-agent-ink: var(--agent-ink);
+  --color-agent-foreground: var(--agent-foreground);
+  --color-bubble-step: var(--bubble-step);
+  --color-thinking: var(--thinking);
+  --color-ok: var(--ok);
+  --color-ok-foreground: var(--ok-foreground);
+  --color-warn: var(--warn);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-hand: "tldraw_draw", "Geist Variable", sans-serif;
+}
+
+@layer base {
+  :where(.sc-ui, .sc-ui *, .sc-ui ::before, .sc-ui ::after) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.sc-ui) :where(button, input) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: transparent;
+  }
+
+  :where(.sc-ui) :where(ol, ul) {
+    list-style: none;
+  }
+
+  :where(.sc-ui) :where(h1, h2, h3) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.sc-ui) :where(code, kbd) {
+    font-family: var(--font-mono);
+  }
+
+  :where(.sc-ui) ::selection {
+    background: color-mix(in srgb, var(--agent) 35%, transparent);
+    color: inherit;
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sc-app {
+  position: fixed;
+  inset: 0;
+}
+
+/* tldraw chrome tuned to the world: islands on an ink-slate ground, the human's tools in pink. */
+
+.tl-container {
+  font-family: var(--font-sans);
+}
+
+.tl-theme__dark {
+  --tl-color-background: #121214;
+  --tl-color-panel: #1c1c21;
+  --tl-color-panel-contrast: #34343c;
+  --tl-color-low: #17171b;
+  --tl-color-divider: #2c2c33;
+  --tl-color-text-1: #e6e6ea;
+  --tl-color-text-3: #9a9aa6;
+}
+
+.tl-theme__dark,
+.tl-theme__light {
+  --tl-color-selected: #ff8fab;
+  --tl-color-selected-contrast: #2a0f18;
+}
+
+/* One slightly lopsided radius shared by every island, ours and tldraw's. */
+.sc-island,
+.tlui-main-toolbar__inner,
+.tlui-menu-zone,
+.tlui-style-panel__wrapper {
+  border-radius: 14px 11px 15px 10px / 10px 15px 11px 14px;
+}
+
+.sc-island {
+  background: var(--island);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--island-shadow);
+}
+
+/* Islands that carry an IslandOutline draw their edge by hand instead of with a CSS border. */
+.sc-island--sketched {
+  border-width: 0;
+}
+
+.sc-rough-outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--island-edge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-hand-radius {
+  border-radius: 9px 12px 8px 11px;
+}
+
+.sc-dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+}
+
+.sc-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Scrollbars inside our islands and the card reader. */
+.sc-ui *,
+.sc-card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Agent cards --------------------------------------------------------------------------- */
+
+.sc-card {
+  --sc-card-bg: #eef8fe;
+  --sc-card-edge: #38a8dd;
+  --sc-card-ink: #0c2533;
+  --sc-card-accent: #0369a1;
+  --sc-card-code: #d9eefb;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sc-card-bg);
+  box-shadow: 0 6px 18px rgb(20 40 60 / 0.1);
+  color: var(--sc-card-ink);
+  font-family: var(--tl-font-draw);
+  user-select: none;
+}
+
+.sc-card--violet {
+  --sc-card-bg: #f5f1ff;
+  --sc-card-edge: #8b6fe0;
+  --sc-card-ink: #231a3d;
+  --sc-card-accent: #5b3fc4;
+  --sc-card-code: #e7defc;
+}
+
+.sc-card--green {
+  --sc-card-bg: #eefaf2;
+  --sc-card-edge: #3fa66d;
+  --sc-card-ink: #0f2a1b;
+  --sc-card-accent: #17784a;
+  --sc-card-code: #d6f1e0;
+}
+
+.sc-card--grey {
+  --sc-card-bg: #f3f3f5;
+  --sc-card-edge: #8e8e99;
+  --sc-card-ink: #1d1d22;
+  --sc-card-accent: #55555f;
+  --sc-card-code: #e3e3e8;
+}
+
+.tl-theme__dark .sc-card {
+  --sc-card-bg: #15212a;
+  --sc-card-edge: #7dd3fc;
+  --sc-card-ink: #d8ecf8;
+  --sc-card-accent: #7dd3fc;
+  --sc-card-code: #1f3442;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.4);
+}
+
+.tl-theme__dark .sc-card--violet {
+  --sc-card-bg: #1d1a2b;
+  --sc-card-edge: #b9a6ff;
+  --sc-card-ink: #e7e1ff;
+  --sc-card-accent: #b9a6ff;
+  --sc-card-code: #2c2742;
+}
+
+.tl-theme__dark .sc-card--green {
+  --sc-card-bg: #14231b;
+  --sc-card-edge: #86d9a8;
+  --sc-card-ink: #d8f3e2;
+  --sc-card-accent: #86d9a8;
+  --sc-card-code: #1f3529;
+}
+
+.tl-theme__dark .sc-card--grey {
+  --sc-card-bg: #1e1e24;
+  --sc-card-edge: #9a9aa6;
+  --sc-card-ink: #e6e6ea;
+  --sc-card-accent: #b4b4be;
+  --sc-card-code: #2a2a31;
+}
+
+.sc-card__outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--sc-card-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-card__header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--sc-card-accent);
+  font-family: "Geist Variable", var(--tl-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.sc-card__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.sc-card__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sc-card--clipped:not(.sc-card--reading) .sc-card__body {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - 28px),
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
+}
+
+.sc-card--reading {
+  user-select: text;
+  cursor: text;
+}
+
+.sc-card--reading .sc-card__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sc-card__content {
+  overflow-wrap: anywhere;
+}
+
+.sc-card__content > :where(p, ul) {
+  margin: 0;
+}
+
+.sc-card__content > * + * {
+  margin-top: 8px;
+}
+
+.sc-card__content ul {
+  padding-left: 18px;
+}
+
+.sc-card__content li::marker {
+  color: var(--sc-card-accent);
+}
+
+.sc-card__content strong {
+  font-weight: 700;
+}
+
+.sc-card__content code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--sc-card-code);
+  font-family: var(--tl-font-mono);
+  font-size: 0.86em;
+}
+
+.sc-card ::selection {
+  background: color-mix(in srgb, var(--sc-card-edge) 35%, transparent);
+}
+
+/* Entrance: a dashed ghost whose outline closes up as it firms. Opacity runs on the shape element. */
+
+.sc-card--entering .sc-card__outline {
+  animation: sc-dash-close 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: inherit;
+}
+
+.sc-entrance-frame {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: var(--agent);
+  stroke-width: 1.6;
+  animation:
+    sc-dash-close 600ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    sc-frame-out 600ms ease-in both;
+}
+
+@keyframes sc-ghost-in {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes sc-dash-close {
+  from {
+    stroke-dasharray: 7 8;
+  }
+  to {
+    stroke-dasharray: 7 0;
+  }
+}
+
+@keyframes sc-frame-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mark decorations (screen space, above the canvas, below the UI) --------------------- */
+
+.sc-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sc-mark-outline {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px dashed var(--human);
+  border-radius: 9px 12px 8px 11px;
+  opacity: 0.75;
+}
+
+.sc-mark-pin,
+.sc-mark-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sc-mark-pin {
+  --sc-ring: var(--human);
+  background: var(--island);
+  color: var(--human-ink);
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.sc-mark-pin[data-status="working"] {
+  --sc-ring: var(--agent);
+  color: var(--agent-ink);
+}
+
+.sc-mark-pin[data-drawing="true"],
+.sc-mark-badge[data-drawing="true"] {
+  animation: sc-fade-in 150ms ease-out both;
+}
+
+.sc-mark-badge {
+  background: var(--ok);
+  color: var(--ok-foreground);
+  --sc-tick-width: 2.2;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  pointer-events: all;
+  cursor: default;
+}
+
+/* The agent in the room ------------------------------------------------------------------ */
+
+.sc-agent-presence {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  will-change: transform;
+}
+
+.sc-agent-presence[data-visible="true"] {
+  opacity: 1;
+}
+
+.sc-agent-presence__cursor {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 24px;
+  height: 24px;
+  fill: var(--agent);
+  color: var(--agent-foreground);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  transform-origin: 4.2px 4.2px;
+}
+
+.sc-agent-presence__hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.sc-agent-presence__cursor,
+.sc-agent-presence__tag {
+  pointer-events: auto;
+}
+
+.sc-agent-presence__tag {
+  position: absolute;
+  top: 22px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 9px 12px 8px 11px;
+  background: var(--agent);
+  color: var(--agent-foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.sc-agent-presence__tag--jump {
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+}
+
+.sc-agent-presence__tag--jump:hover {
+  filter: brightness(1.08);
+}
+
+.sc-agent-presence__tag--jump:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 60%, transparent);
+}
+
+.sc-agent-presence__tether {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--agent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.sc-agent-bubble {
+  position: absolute;
+  top: 50px;
+  left: 26px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 14px 12px;
+  border-radius: 16px 12px 17px 6px / 12px 17px 11px 15px;
+  pointer-events: auto;
+}
+
+.sc-agent-presence[data-offscreen="true"]
+  :is(.sc-agent-bubble, .sc-agent-presence__tether) {
+  display: none;
+}
+
+.sc-agent-bubble__outline {
+  stroke: var(--agent);
+  stroke-width: 1.8;
+}
+
+.sc-progress {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--muted);
+}
+
+.sc-progress > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--agent);
+}
+
+.sc-progress[data-state="working"] > span {
+  width: 40%;
+  animation: sc-indeterminate 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes sc-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Activity island --------------------------------------------------------------------------- */
+
+.sc-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 2px 22px;
+}
+
+.sc-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--agent);
+}
+
+.sc-station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-station__batch {
+  margin: 6px 0 2px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sc-station:first-child .sc-station__batch {
+  margin-top: 0;
+}
+
+.sc-station__row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.sc-station__row--button {
+  cursor: pointer;
+  outline: none;
+}
+
+.sc-station__row--button:hover {
+  background: var(--accent);
+}
+
+.sc-station__row--button:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 60%, transparent);
+}
+
+.sc-station__dot {
+  position: absolute;
+  left: -20px;
+  width: 11px;
+  height: 11px;
+  margin-top: 3.5px;
+  align-self: flex-start;
+  border: 3px solid var(--agent);
+  border-radius: 50%;
+  background: var(--agent);
+}
+
+.sc-station[data-state="current"] .sc-station__dot {
+  background: var(--island);
+}
+
+.sc-scroll-x {
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.sc-queue-pin {
+  --sc-ring: var(--human);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--human-ink);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: box-shadow 150ms ease-out;
+}
+
+.sc-queue-pin:hover {
+  background: var(--accent);
+}
+
+.sc-queue-pin:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 60%, transparent);
+}
+
+.sc-queue-pin[data-fresh="true"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--agent) 35%, transparent);
+}
+
+.sc-queue-pin[data-status="working"] {
+  --sc-ring: var(--agent);
+  color: var(--agent-ink);
+}
+
+.sc-queue-pin[data-status="done"] {
+  background: var(--ok);
+  color: var(--ok-foreground);
+}
+
+/* Hand-drawn strokes: pin rings and check ticks draw themselves in while [data-drawing]. */
+
+.sc-hand-ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--sc-ring);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sc-hand-tick {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--sc-tick-width, 2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(.sc-hand-ring, .sc-hand-tick)[data-drawing="true"] path {
+  stroke-dasharray: 1;
+  animation: sc-draw-in 300ms cubic-bezier(0.33, 0.9, 0.4, 1) both;
+}
+
+.sc-hand-tick[data-drawing="true"] path {
+  animation-duration: 350ms;
+}
+
+@keyframes sc-draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sc-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sc-follow-toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--agent) 18%, transparent);
+  color: var(--agent-ink);
+}
+
+/* A handwritten line hanging under the top island: notices and where sent marks went. */
+
+.sc-hand-note {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: var(--muted-foreground);
+  font-family: var(--font-hand);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow:
+    0 0 6px var(--background),
+    0 0 2px var(--background);
+}
+
+.sc-hand-note__line {
+  display: block;
+  animation: sc-note-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sc-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* First run: an arrow drawn from the hint to the note tool. */
+
+.sc-hint-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--human);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.sc-hint-arrow__stroke {
+  stroke-dasharray: 1;
+  animation: sc-draw-in 520ms cubic-bezier(0.33, 0.9, 0.4, 1) 200ms both;
+}
+
+.sc-hint-arrow__stroke:nth-child(n + 2) {
+  animation-duration: 160ms;
+  animation-delay: 680ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-agent-presence,
+  .sc-queue-pin {
+    transition: none;
+  }
+
+  :is(.sc-hand-ring, .sc-hand-tick)[data-drawing="true"] path {
+    animation: none;
+  }
+
+  .sc-hint-arrow__stroke {
+    animation: none;
+  }
+
+  .sc-mark-badge[data-drawing="true"],
+  .sc-hand-tick[data-drawing="true"] {
+    animation: sc-fade-in 200ms ease-out both;
+  }
+
+  .sc-hand-note__line {
+    animation-name: sc-fade-in;
+  }
+
+  .sc-progress[data-state="working"] > span {
+    width: 100%;
+    opacity: 0.55;
+    animation: none;
+  }
+
+  .sc-card--entering .sc-card__outline,
+  .sc-entrance-frame {
+    animation: none;
+  }
+}
