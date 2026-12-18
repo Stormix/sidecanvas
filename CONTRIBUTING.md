@@ -51,7 +51,7 @@ node /absolute/path/to/sidecanvas/dist/cli/index.js serve
 
 Open the printed URL. In a second terminal in the same disposable directory, run the same command with `wait` in place of `serve`. Add a note and press **Send**. The waiting process should print a batch containing your note.
 
-For Claude Code, point the project's `.mcp.json` at the build instead of `npx -y sidecanvas@0.1.0`. <!-- x-release-please-version -->
+For Claude Code, point the project's `.mcp.json` at the build instead of `npx -y sidecanvas@0.1.1`. <!-- x-release-please-version -->
 
 ```json
 {

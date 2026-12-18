@@ -44,7 +44,7 @@ Every other agent runs the same stdio MCP server. [Agent setup](docs/agents.md#i
 
 <!-- x-release-please-start-version -->
 ```sh
-npx -y sidecanvas@0.1.0 mcp
+npx -y sidecanvas@0.1.1 mcp
 ```
 <!-- x-release-please-end -->
 

@@ -1,7 +1,7 @@
 {
   "name": "sidecanvas",
   "displayName": "sidecanvas",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A shared board for you and Claude: leave marks, press Send, and Claude replies and resolves them on the board.",
   "author": {
     "name": "Stormix"
@@ -20,7 +20,7 @@
     "monitors": [
       {
         "name": "sidecanvas",
-        "command": "npx -y sidecanvas@0.1.0 watch",
+        "command": "npx -y sidecanvas@0.1.1 watch",
         "description": "New sidecanvas marks after each Send",
         "when": "on-skill-invoke:sidecanvas"
       }

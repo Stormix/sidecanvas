@@ -33,7 +33,7 @@ Plugin monitors don't start in non-interactive (`-p`) sessions. There, the skill
 
 ### Claude Code: manual
 
-Add the server to `.mcp.json` in your repo (or run `claude mcp add --scope project sidecanvas -- npx -y sidecanvas@0.1.0 mcp`): <!-- x-release-please-version -->
+Add the server to `.mcp.json` in your repo (or run `claude mcp add --scope project sidecanvas -- npx -y sidecanvas@0.1.1 mcp`): <!-- x-release-please-version -->
 
 <!-- x-release-please-start-version -->
 ```json
@@ -41,7 +41,7 @@ Add the server to `.mcp.json` in your repo (or run `claude mcp add --scope proje
   "mcpServers": {
     "sidecanvas": {
       "command": "npx",
-      "args": ["-y", "sidecanvas@0.1.0", "mcp"]
+      "args": ["-y", "sidecanvas@0.1.1", "mcp"]
     }
   }
 }
@@ -58,7 +58,7 @@ Add this to `~/.codex/config.toml`, or to `.codex/config.toml` in a trusted proj
 ```toml
 [mcp_servers.sidecanvas]
 command = "npx"
-args = ["-y", "sidecanvas@0.1.0", "mcp"]
+args = ["-y", "sidecanvas@0.1.1", "mcp"]
 startup_timeout_sec = 60
 tool_timeout_sec = 900
 ```
@@ -86,7 +86,7 @@ Add the server to `.cursor/mcp.json` in your repo, or to `~/.cursor/mcp.json`:
     "sidecanvas": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "sidecanvas@0.1.0", "mcp"],
+      "args": ["-y", "sidecanvas@0.1.1", "mcp"],
       "env": { "SIDECANVAS_ROOT": "${workspaceFolder}" }
     }
   }
@@ -98,7 +98,7 @@ The agent waits with `wait_for_marks`. Copy [`examples/skills/sidecanvas`](../ex
 
 ### Any other MCP client
 
-Run `npx -y sidecanvas@0.1.0 mcp` as a stdio server with the repo as its working directory, or set `SIDECANVAS_ROOT` to the repo. Give the agent the instructions in [`examples/skills/sidecanvas/SKILL.md`](../examples/skills/sidecanvas/SKILL.md) and let it loop on `wait_for_marks`. Set your client's tool-call timeout above the `timeout_s` the agent passes (50 seconds by default). <!-- x-release-please-version -->
+Run `npx -y sidecanvas@0.1.1 mcp` as a stdio server with the repo as its working directory, or set `SIDECANVAS_ROOT` to the repo. Give the agent the instructions in [`examples/skills/sidecanvas/SKILL.md`](../examples/skills/sidecanvas/SKILL.md) and let it loop on `wait_for_marks`. Set your client's tool-call timeout above the `timeout_s` the agent passes (50 seconds by default). <!-- x-release-please-version -->
 
 ## Hosted boards
 
@@ -238,4 +238,4 @@ Clients prefix the tool names:
 - Claude Code with a manual `.mcp.json` entry named `sidecanvas`: `mcp__sidecanvas__<tool>`, and the rule `mcp__sidecanvas__*`.
 - Codex: `mcp_servers.sidecanvas` settings such as `enabled_tools` and `tools.<tool>.approval_mode` take the bare tool names.
 
-When the agent runs `sidecanvas wait` or `sidecanvas open` through a shell, allow those commands too, for example `Bash(npx -y sidecanvas@0.1.0 wait)` in Claude Code. <!-- x-release-please-version -->
+When the agent runs `sidecanvas wait` or `sidecanvas open` through a shell, allow those commands too, for example `Bash(npx -y sidecanvas@0.1.1 wait)` in Claude Code. <!-- x-release-please-version -->
