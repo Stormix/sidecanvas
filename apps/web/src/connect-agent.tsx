@@ -42,9 +42,15 @@ function setupFor(client: Client, version: string): Setup {
       };
     case "codex":
       return {
-        label: "Run in your repo",
-        value: `codex mcp add sidecanvas -- npx -y ${pkg} mcp`,
-        note: "Set tool_timeout_sec = 900 for sidecanvas in config.toml, or waits for your Send time out.",
+        label: "Add to .codex/config.toml",
+        value: [
+          "[mcp_servers.sidecanvas]",
+          'command = "npx"',
+          `args = ["-y", "${pkg}", "mcp"]`,
+          "startup_timeout_sec = 60",
+          "tool_timeout_sec = 900",
+        ].join("\n"),
+        note: "The first npx download needs the longer startup timeout, and waiting for your Send needs the longer tool timeout.",
       };
     case "cursor":
       return {
