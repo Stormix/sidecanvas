@@ -9,11 +9,11 @@ Run these from the root of the repo the human wants a board for. sidecanvas need
 <!-- x-release-please-start-version -->
 1. Add the MCP server for the agent you are:
    - Claude Code: run `claude plugin marketplace add Stormix/sidecanvas` and `claude plugin install sidecanvas@sidecanvas`. The plugin brings the MCP server, the `sidecanvas` skill and a monitor that wakes you on every Send. Ask the human to restart Claude Code if the tools don't appear.
-   - Codex: add `[mcp_servers.sidecanvas]` with `command = "npx"`, `args = ["-y", "sidecanvas@0.1.0", "mcp"]`, `startup_timeout_sec = 60` and `tool_timeout_sec = 900` to `.codex/config.toml` (trusted project) or `~/.codex/config.toml`.
-   - Cursor: add `{"mcpServers": {"sidecanvas": {"type": "stdio", "command": "npx", "args": ["-y", "sidecanvas@0.1.0", "mcp"], "env": {"SIDECANVAS_ROOT": "${workspaceFolder}"}}}}` to `.cursor/mcp.json`.
-   - Any other MCP client: run `npx -y sidecanvas@0.1.0 mcp` over stdio with the repo as the working directory, or set `SIDECANVAS_ROOT`. Set the tool-call timeout above 60 seconds.
+   - Codex: add `[mcp_servers.sidecanvas]` with `command = "npx"`, `args = ["-y", "sidecanvas@0.1.1", "mcp"]`, `startup_timeout_sec = 60` and `tool_timeout_sec = 900` to `.codex/config.toml` (trusted project) or `~/.codex/config.toml`.
+   - Cursor: add `{"mcpServers": {"sidecanvas": {"type": "stdio", "command": "npx", "args": ["-y", "sidecanvas@0.1.1", "mcp"], "env": {"SIDECANVAS_ROOT": "${workspaceFolder}"}}}}` to `.cursor/mcp.json`.
+   - Any other MCP client: run `npx -y sidecanvas@0.1.1 mcp` over stdio with the repo as the working directory, or set `SIDECANVAS_ROOT`. Set the tool-call timeout above 60 seconds.
 2. Without the Claude Code plugin, copy the skill at https://github.com/Stormix/sidecanvas/tree/main/examples/skills/sidecanvas to `.agents/skills/sidecanvas` (`.claude/skills/sidecanvas` for Claude Code). It describes the loop and how to answer on the board.
-3. Run `npx -y sidecanvas@0.1.0 open` to start the board server and print the board URL. Give the URL to the human.
+3. Run `npx -y sidecanvas@0.1.1 open` to start the board server and print the board URL. Give the URL to the human.
 4. Wait for marks: call `wait_for_marks` (or run `sidecanvas wait` in the background when your harness wakes you when a command finishes). Answer each batch on the board, resolve the marks, then wait again.
 <!-- x-release-please-end -->
 

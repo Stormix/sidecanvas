@@ -109,11 +109,11 @@ Anyone who can read `.sidecanvas/server.json` can use the board, so keep it out 
 
 **Windows.**
 
-- `npx` works as an MCP `command` in Claude Code on native Windows, no `cmd /c` wrapper needed. If Codex or another client reports that it can't start `npx`, use `command = "cmd"` with `args = ["/c", "npx", "-y", "sidecanvas@0.1.0", "mcp"]`. <!-- x-release-please-version -->
+- `npx` works as an MCP `command` in Claude Code on native Windows, no `cmd /c` wrapper needed. If Codex or another client reports that it can't start `npx`, use `command = "cmd"` with `args = ["/c", "npx", "-y", "sidecanvas@0.1.1", "mcp"]`. <!-- x-release-please-version -->
 - The MCP server starts the board server through a short-lived launcher process, so the board server's parent has already exited. When Claude Code ends the MCP server's process tree, the board keeps running. Its error output goes to `sidecanvas-spawn-<hash>.log` in your temp folder.
 - Send's shortcut is `Ctrl+Enter` on Windows and Linux.
 
 **`npm warn EBADENGINE` or a crash on start.** sidecanvas needs Node 24 or later. Check with `node --version`, and make sure the `node` on your agent's `PATH` is the same one.
 
-**The first start is slow.** The first `npx -y sidecanvas@0.1.0` downloads the package, one file with no dependencies. Later runs use the npm cache. To skip the download, install it globally with <!-- x-release-please-version -->
-`npm install -g sidecanvas@0.1.0` and use `sidecanvas` as the command. <!-- x-release-please-version -->
+**The first start is slow.** The first `npx -y sidecanvas@0.1.1` downloads the package, one file with no dependencies. Later runs use the npm cache. To skip the download, install it globally with <!-- x-release-please-version -->
+`npm install -g sidecanvas@0.1.1` and use `sidecanvas` as the command. <!-- x-release-please-version -->
