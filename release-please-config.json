@@ -61,6 +61,14 @@
         {
           "type": "generic",
           "path": "CONTRIBUTING.md"
+        },
+        {
+          "type": "generic",
+          "path": "docs/reference.md"
+        },
+        {
+          "type": "generic",
+          "path": "llms.txt"
         }
       ]
     }

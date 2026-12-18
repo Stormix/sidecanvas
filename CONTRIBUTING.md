@@ -89,7 +89,7 @@ For a bug fix, demonstrate the failure before the change and the corrected resul
 
 - Keep `packages/shared` free of DOM, React, tldraw editor and Node dependencies. Update [the contract](docs/CONTRACTS.md) when changing a wire format or API. Check both the local server and hosted board when changing shared behavior.
 - Keep all tldraw packages pinned to one version. Upgrade them together and replace [the bundled SDK license](licenses/tldraw-LICENSE.md) with the verbatim license from the matching upstream tag. Leave the watermark and license checks intact.
-- For changes to CLI commands or MCP tools, update the [README](README.md), [agent setup guide](docs/agents.md), [plugin skill](plugin/skills/sidecanvas/SKILL.md) and [standalone skill](examples/skills/sidecanvas/SKILL.md).
+- For changes to CLI commands or MCP tools, update the [reference](docs/reference.md), [agent setup guide](docs/agents.md), [llms.txt](llms.txt), [plugin skill](plugin/skills/sidecanvas/SKILL.md) and [standalone skill](examples/skills/sidecanvas/SKILL.md).
 
 ## Commits and pull requests
 

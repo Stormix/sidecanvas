@@ -1,10 +1,104 @@
-# Wiring an agent harness to the board
+# Agent setup
 
 An agent needs three things to work with a sidecanvas board:
 
-1. **The MCP server**, `sidecanvas mcp` over stdio. It uses the linked board when present. Otherwise it finds the local board through `.sidecanvas/server.json` and starts one in the background when needed. The README's [Install](../README.md#install) section has the config for each client.
+1. **The MCP server**, `sidecanvas mcp` over stdio. It uses the linked board when present. Otherwise it finds the local board through `.sidecanvas/server.json` and starts one in the background when needed. [Install](#install) below has the config for each client.
 2. **The loop and etiquette**: [`plugin/skills/sidecanvas/SKILL.md`](../plugin/skills/sidecanvas/SKILL.md) for the Claude Code plugin, or the harness-neutral [`examples/skills/sidecanvas/SKILL.md`](../examples/skills/sidecanvas/SKILL.md) for everything else.
 3. **A wake mechanism**, so the agent notices when the human presses Send. This page is mostly about that.
+
+## Install
+
+sidecanvas needs Node 24 or later (`node --version`). It runs through `npx`, and the npm that ships with Node 22 can fail a first run when two `npx` commands for the same version start at once, which the plugin does.
+
+Every route runs the same MCP server, `sidecanvas mcp`. When no board server is running for the repo, the MCP server starts one in the background. The board server keeps running after the agent session ends.
+
+What differs between agents is how the agent gets woken when you press Send. The [wake mechanisms](#wake-mechanisms) below cover the options in detail.
+
+### Claude Code: plugin (recommended)
+
+```
+/plugin marketplace add Stormix/sidecanvas
+/plugin install sidecanvas@sidecanvas
+```
+
+Or from a shell: `claude plugin marketplace add Stormix/sidecanvas`, then `claude plugin install sidecanvas@sidecanvas`.
+
+The plugin provides three things:
+
+- The MCP server. Its tools show up as `mcp__plugin_sidecanvas_sidecanvas__<tool>`.
+- The `sidecanvas` skill: the loop and the board etiquette.
+- A monitor that runs `sidecanvas watch` from the first time the skill runs until the session ends. It prints one line per Send, and each line wakes Claude, so nothing needs re-arming.
+
+Plugin monitors don't start in non-interactive (`-p`) sessions. There, the skill falls back to running `sidecanvas wait` in the background.
+
+### Claude Code: manual
+
+Add the server to `.mcp.json` in your repo (or run `claude mcp add --scope project sidecanvas -- npx -y sidecanvas@0.1.0 mcp`): <!-- x-release-please-version -->
+
+<!-- x-release-please-start-version -->
+```json
+{
+  "mcpServers": {
+    "sidecanvas": {
+      "command": "npx",
+      "args": ["-y", "sidecanvas@0.1.0", "mcp"]
+    }
+  }
+}
+```
+<!-- x-release-please-end -->
+
+Then copy [`examples/skills/sidecanvas`](../examples/skills/sidecanvas) to `.claude/skills/sidecanvas` in your repo. Without the plugin there is no monitor, so the skill tells Claude to run `sidecanvas wait` with `run_in_background` and start it again after each batch.
+
+### Codex
+
+Add this to `~/.codex/config.toml`, or to `.codex/config.toml` in a trusted project:
+
+<!-- x-release-please-start-version -->
+```toml
+[mcp_servers.sidecanvas]
+command = "npx"
+args = ["-y", "sidecanvas@0.1.0", "mcp"]
+startup_timeout_sec = 60
+tool_timeout_sec = 900
+```
+<!-- x-release-please-end -->
+
+- `startup_timeout_sec = 60`: the first `npx` run downloads the package, which can take longer than Codex's 10-second default.
+- `tool_timeout_sec = 900`: `wait_for_marks` blocks until you press Send. Codex's 60-second default would cut it off.
+
+Codex doesn't wake an agent when a background command finishes, so it waits with `wait_for_marks`. Copy [`examples/skills/sidecanvas`](../examples/skills/sidecanvas) to `.agents/skills/sidecanvas` so Codex knows the loop.
+
+For a hands-off loop, an optional Stop hook waits for your next Send each time Codex finishes a turn: [Codex Stop hook](#codex-stop-hook).
+
+### T3 Code
+
+T3 Code runs Claude Code or Codex threads, so set up the agent as above. Then open the board in T3's preview tab: its URL is `http://127.0.0.1:<port>/`, where `<port>` is in `.sidecanvas/server.json` (7420 unless that port was taken). You can draw, Send and watch the agent reply without leaving T3.
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in your repo, or to `~/.cursor/mcp.json`:
+
+<!-- x-release-please-start-version -->
+```json
+{
+  "mcpServers": {
+    "sidecanvas": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "sidecanvas@0.1.0", "mcp"],
+      "env": { "SIDECANVAS_ROOT": "${workspaceFolder}" }
+    }
+  }
+}
+```
+<!-- x-release-please-end -->
+
+The agent waits with `wait_for_marks`. Copy [`examples/skills/sidecanvas`](../examples/skills/sidecanvas) to `.agents/skills/sidecanvas`, and add [`examples/AGENTS.md`](../examples/AGENTS.md), which points the agent at it, to your `AGENTS.md` or a project rule.
+
+### Any other MCP client
+
+Run `npx -y sidecanvas@0.1.0 mcp` as a stdio server with the repo as its working directory, or set `SIDECANVAS_ROOT` to the repo. Give the agent the instructions in [`examples/skills/sidecanvas/SKILL.md`](../examples/skills/sidecanvas/SKILL.md) and let it loop on `wait_for_marks`. Set your client's tool-call timeout above the `timeout_s` the agent passes (50 seconds by default). <!-- x-release-please-version -->
 
 ## Hosted boards
 
